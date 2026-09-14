@@ -431,7 +431,7 @@ test.describe("responsive themes and accessibility", () => {
       "권한과 필터 적용",
       "기록 가능한 결과"
     ]);
-    await expect(trace).toContainText("동일 질의에 동일 결과");
+    await expect(trace).toContainText("검색 의도를 캐시하고, 서버가 조회 기준일에 맞춰 최종 필터를 정규화합니다.");
     await expect(page.locator(".d2-case")).toHaveCount(0);
 
     await page.emulateMedia({ reducedMotion: "reduce" });

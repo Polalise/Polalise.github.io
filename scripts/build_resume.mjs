@@ -162,7 +162,7 @@ function renderBlock(text) {
     if (ordered) {
       flushPara();
       openList("ol");
-      parts.push(`<li>${inline(ordered[2])}</li>`);
+      parts.push(`<li value="${ordered[1]}">${inline(ordered[2])}</li>`);
       continue;
     }
     const bullet = line.match(/^[-*]\s+(.+)$/);
