@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Edition from "../components/Edition.astro";
 import posters from "../portfolio/posters.json";
 import Button from "../components/Button.astro";
 import Eyebrow from "../components/Eyebrow.astro";
@@ -138,25 +137,39 @@ const principles = [
 ];
 ---
 
-<BaseLayout title="유병현 | Software Engineer 포트폴리오" description="AI 에이전트와 RPA로 반복 업무를 자동화합니다. Frontend, Backend, Query까지 다섯 분야의 사례와 직접 조작하는 시연을 살펴보세요.">
-  <section class="portfolio-start" aria-labelledby="hero-title">
-    <h1 class="sr-only" id="hero-title">유병현 · Software Engineer</h1>
-    <Edition route="overview" title="유병현">
+<BaseLayout title="유병현 | RPA & AI Automation Developer" description="업무를 이해하고, 자동화하고, 검증합니다. 에이전트 관제, 가상 RPA 업무, 웹 개발과 AI 평가를 살펴보세요.">
+  <section data-release="relay-09" class="portfolio-start" aria-labelledby="hero-title">
+    <h1 class="sr-only" id="hero-title">유병현 · RPA &amp; AI Automation Developer</h1>
+    <script is:inline>
+      if(!new URLSearchParams(location.search).has('archive')){
+        document.documentElement.style.visibility='hidden'
+        setTimeout(()=>document.documentElement.style.removeProperty('visibility'),1800)
+      }
+    </script>
+    <script>import "../relay/mount.mjs"</script>
       <div class="static-cover">
         <div>
-          <strong>Software<br/>Engineer.</strong>
+          <strong>RPA &amp; AI<br/>Automation<br/>Developer.</strong>
           <p>AI 에이전트로 반복 업무를 자동화합니다.<br/>어떤 일을 맡기고, 어디서 사람이 판단할지 정합니다.</p>
           <nav aria-label="분야별 사례">
-            <a href="/cases/agent/">Agent</a>
-            <a href="/cases/rpa/">RPA</a>
-            <a href="/cases/frontend/">Frontend</a>
-            <a href="/cases/backend/">Backend</a>
+            <a id="agent" href="/cases/agent/">Agent</a>
+            <a id="rpa" href="/cases/rpa/">RPA</a>
+            <a id="frontend" href="/cases/frontend/">Frontend</a>
+            <a id="backend" href="/cases/backend/">Backend</a>
             <a href="/cases/query/">Query</a>
-          </nav>
+          <a id="ai" href="/#case/econ">AI</a></nav>
+          <noscript><nav aria-label="사례 자료">
+           <a id="case/agent" href="/cases/agent/ybh-company/">세션 관제</a>
+           <a id="case/rpa" href="/cases/rpa/rpa/">가상 도서 반납</a>
+           <a id="case/avas" href="/cases/query/avas/">AVAS</a>
+           <a id="case/haja" href="/cases/backend/hajacheck/">상태 관리</a>
+           <a id="case/cert" href="/cases/frontend/cert/">인증 조회</a>
+           <a id="case/econ" href="/projects/ml-economics-answers/">경제 질의응답</a>
+          </nav></noscript>
         </div>
         <img fetchpriority="high" src={posters[0]} width="666" height="666" alt="중괄호와 Enter 키를 형상화한 입체 키캡" />
       </div>
-    </Edition>
+
   </section>
 
   <section class="section d2-section d2-section--subtle" id="work" aria-labelledby="work-title">

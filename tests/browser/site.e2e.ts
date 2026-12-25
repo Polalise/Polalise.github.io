@@ -156,7 +156,7 @@ test.describe("global navigation information architecture", () => {
 
   for (const { route, currentLabel } of currentLabelByRoute) {
     test(`${route} exposes one unambiguous top-level location`, async ({ page }) => {
-      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.goto(route === "/" ? "/?archive" : route, { waitUntil: "domcontentloaded" });
 
       const header = page.locator(".site-header");
       const wordmark = header.locator(".wordmark");
@@ -183,7 +183,7 @@ test.describe("global navigation information architecture", () => {
   }
 
   test("keyboard traversal skips the wordmark and follows the visual navigation order", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/?archive", { waitUntil: "domcontentloaded" });
     await page.locator("body").click({ position: { x: 1, y: 1 } });
 
     // DSN-20260829-003 A2. 테마 토글은 가시 텍스트 "다크 모드" 고정 + aria-pressed 로만
@@ -257,7 +257,7 @@ test.describe("responsive themes and accessibility", () => {
   // DSN-20260829-003 A2 (WCAG 4.1.2 / 4.1.3). 토글의 이름은 "다크 모드" 로 고정이고
   // 켜짐/꺼짐은 aria-pressed 로만 알린다. 행동형 이름·aria-label·상시 aria-live 는 제거됐다.
   test("theme control persists the selected theme and toggles only aria-pressed", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto("/?archive", { waitUntil: "networkidle" });
     await page.evaluate(() => localStorage.setItem("portfolio-theme", "light"));
     await page.reload({ waitUntil: "networkidle" });
     const toggle = page.locator(".theme-toggle");
@@ -278,7 +278,7 @@ test.describe("responsive themes and accessibility", () => {
   // 첫 화면의 분야 탐색 링크와 본문의 프로젝트 링크를 분리해 검사한다.
   test("home keeps the Design 02 narrative, link budget, and bounded mobile length", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto("/?archive", { waitUntil: "networkidle" });
     // 6개에서 7개로 늘었다. 개선 가이드 16절의 대형 문장 구간을 사례 연구와 Selected Works
     // 사이에 넣었다. 이 구간은 제목 대신 aria-label 로 이름을 갖는다.
     await expect(page.locator("main > section")).toHaveCount(7);
@@ -405,34 +405,29 @@ test.describe("responsive themes and accessibility", () => {
 
   // Design 02 히어로는 실제 제품 화면 하나를 크게 보여준다. 생성 다이어그램이나 목업이 아니라
   // 원본 저장소의 실행 화면이어야 하므로 경로와 대체텍스트까지 검사한다.
-  test("root renders the interactive portfolio and links back without redirects", async ({ page }) => {
+  test("root separates selection from entry and restores focus on return", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("portfolio-view")).toHaveAttribute("data-ready", "yes");
-    expect(new URL(page.url()).pathname).toBe("/");
-    await expect(page.locator("#heading")).toBeInViewport();
-    await expect(page.locator("#tabs a")).toHaveCount(5);
-    await expect(page.locator(".static-cover nav a")).toHaveCount(5);
-    await expect(page.locator("#tabs a").last()).toBeInViewport();
-    await expect(page.locator("#home")).toHaveAttribute("href", "/");
+    await expect(page.locator("html")).toHaveAttribute("data-edition","relay-09");
+    await expect(page.locator("#title")).toBeInViewport();
+    await expect(page.locator("#fields button")).toHaveCount(5);
+    await expect(page.locator("#fields button").last()).toBeInViewport();
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://polalise.github.io/");
-    await page.locator('[data-tab="3"]').click();
-    await expect(page).toHaveURL(/\/cases\/backend\/$/);
+    const poster = page.locator("#poster");
+    await expect(poster).toHaveAttribute("src", "/media/portfolio/scene-0.webp");
+    expect(await poster.evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.naturalWidth })).toBeGreaterThan(0);
+    await page.locator('[data-i="3"]').click();
+    await expect(page).toHaveURL(/#backend$/);
+    await expect(page.locator('#see')).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#case\/avas$/);
+    await page.locator('[data-back]').click();
+    await expect(page.locator('#see')).toBeFocused();
     await page.locator("#overview").click();
     await expect(page).toHaveURL(new URL("/", page.url()).href);
-    const heroImage = page.locator("portfolio-view > img[slot=cover]");
-    await expect(heroImage).toHaveCount(1);
-    await expect(heroImage).toHaveAttribute("src", "/media/portfolio/scene-0.webp");
-    await expect(heroImage).toHaveAttribute("alt", /키캡/);
-    await heroImage.evaluate(async (node) => {
-      const image = node as HTMLImageElement;
-      if (!image.complete) await new Promise((resolve) => image.addEventListener("load", resolve, { once: true }));
-      await image.decode();
-    });
-    expect(await heroImage.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   });
 
   test("home replaces the repeated case study with an evidence-backed decision trace", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto("/?archive", { waitUntil: "networkidle" });
     const trace = page.locator(".decision-trace");
     await expect(trace).toHaveCount(1);
     await expect(trace.locator("ol > li")).toHaveCount(4);
@@ -459,7 +454,7 @@ test.describe("responsive themes and accessibility", () => {
   });
 
   test("project explorer is operable by pointer and keyboard with one panel at a time", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto("/?archive", { waitUntil: "networkidle" });
     const tabs = page.locator('.d2-explorer__index [role="tab"]');
     const panels = page.locator('.d2-explorer__stage [role="tabpanel"]');
     await expect(tabs).toHaveCount(4);
@@ -526,7 +521,7 @@ test.describe("responsive themes and accessibility", () => {
 
   test("project explorer skips panel motion when reduced motion is requested", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto("/?archive", { waitUntil: "networkidle" });
     const tabs = page.locator('.d2-explorer__index [role="tab"]');
     const panels = page.locator('.d2-explorer__stage [role="tabpanel"]');
     await tabs.nth(1).click();
@@ -764,7 +759,7 @@ test.describe("responsive themes and accessibility", () => {
   // 이전에는 사이트 전체에 :active 선언이 하나도 없어 누른 표시가 나지 않았다.
   // 스타일시트 규칙을 직접 읽어 회귀를 막는다.
   test("every control class defines a pressed state", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/?archive", { waitUntil: "domcontentloaded" });
     const pressedSelectors = await page.evaluate(() =>
       Array.from(document.styleSheets)
         .flatMap((sheet) => {
@@ -791,7 +786,7 @@ test.describe("responsive themes and accessibility", () => {
   // 시각 표시(아이콘)와 보조기술용 문구를 둘 다 요구한다.
   test("links that open a new tab announce it visually and to assistive tech", async ({ page }) => {
     for (const route of ["/", "/resume/", "/projects/hajacheck/"]) {
-      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.goto(route === "/" ? "/?archive" : route, { waitUntil: "domcontentloaded" });
       const externalButtons = page.locator('main a.button[target="_blank"]');
       const count = await externalButtons.count();
       expect(count, `${route} has no external button to check`).toBeGreaterThan(0);

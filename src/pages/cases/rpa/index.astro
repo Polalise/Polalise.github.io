@@ -1,12 +1,9 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Edition from "../../../components/Edition.astro";
 ---
-<BaseLayout title="RPA | 유병현" description="예약은 취소됐는데 자동화 프로그램은 실패로 표시했습니다. 취소 표시가 어느 예약에 붙어 있는지부터 살펴봤습니다.">
- <section class="page-shell edition-intro">
-  <h1>RPA</h1>
-  <p>예약은 취소됐는데 자동화 프로그램은 실패로 표시했습니다. 취소 표시가 어느 예약에 붙어 있는지부터 살펴봤습니다.</p>
-  <nav aria-label="포트폴리오 탐색"><a href="/cases/">Cases</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav>
-  <a class="case-next" href="/cases/rpa/rpa/">다음 단계 보기 →</a><Edition route="rpa" title="RPA" />
- <div class="static-notes"><h2>RPA · 예약 취소</h2><p>예약은 취소됐는데 자동화 프로그램은 실패로 표시했습니다. 취소 표시가 어느 예약에 붙어 있는지부터 살펴봤습니다.</p><a href="/cases/rpa/rpa/">사례</a> <a href="/cases/rpa/rpa/deep/">심층</a></div></section>
+<BaseLayout title="RPA · 가상 업무 | 유병현" description="가상 도서관의 합성 반납 목록에서 중복과 누락을 확인합니다.">
+<section class="page-shell edition-intro"><h1>RPA · 가상 업무</h1>
+<p>가상 업무 · 합성 데이터 · 실제 운영 사례 아님</p>
+<div class="static-notes"><h2>반납 목록 대조</h2><p>도서 번호가 없는 행과 같은 번호가 다시 나온 행을 분리합니다. BK-12, BK-12, 빈칸, BK-21 네 행이라면 정상 두 건, 중복 한 건, 누락 한 건입니다. 사람이 예외를 검토하고 입력 수와 처리 건수의 합을 대조합니다.</p>
+<a href="/cases/">분야 목록</a><a href="/cases/rpa/rpa/">사례</a><a href="/cases/rpa/rpa/deep/">검증 조건</a><a class="case-next" href="/#rpa">대화형 화면 열기 →</a></div></section>
 </BaseLayout>
