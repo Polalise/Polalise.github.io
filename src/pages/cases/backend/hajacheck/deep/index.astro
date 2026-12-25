@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import Edition from "../../../../../components/Edition.astro";
+---
+<BaseLayout title="검수 전 하자가 목록에 보인 이유 | 유병현" description="Spring Boot · JPA · PostgreSQL · Flyway">
+ <section class="page-shell edition-intro">
+  <h1>검수 전 하자가 목록에 보인 이유</h1>
+  <p>Spring Boot · JPA · PostgreSQL · Flyway</p>
+  <nav aria-label="포트폴리오 탐색"><a href="/cases/">Cases</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav>
+  <Edition route="backend/hajacheck/deep" title="검수 전 하자가 목록에 보인 이유" />
+ <div class="static-notes"><h2>Backend · HajaCheck</h2><p>검수 전 하자가 목록에 보였습니다. DB와 서버, 화면에서 각각 쓰던 하자 상태의 의미를 다시 맞췄습니다.</p><a href="/cases/backend/">분야</a> <a href="/cases/backend/hajacheck/">사례</a><details><summary>역할과 구현 과정 읽기</summary><h3>담당 범위 · 8인 팀</h3><p>시공 사진에서 AI가 찾은 하자를 담당자가 검수하는 서비스입니다. 저는 DB 기초 설계와 하자 관리·통계 개발, DB와 API 계약 관리를 맡았습니다.</p><h3>결정 · 조치대기를 검수확정에 통합</h3><p>검수를 마치고 조치를 시작하기 전까지 두 상태가 같은 일을 했습니다. 저는 현재 상태를 검수대기, 검수확정, 조치중, 조치완료로 줄이고 과거 기록은 당시 이름으로 남겼습니다.</p><h3>구현 · DB → 백엔드 → AI 서버 → 화면</h3><p>이전 요청도 처리할 수 있도록 변경을 7개 PR로 나눴습니다. Flyway로 기존 행을 먼저 바꾼 뒤 DB에서 허용하는 상태를 줄였습니다. API 응답 필드는 계약 문서, OpenAPI 명세, 컨트롤러 테스트에서 맞췄습니다.</p><h3>검증 · 과거 이력 다시 읽기</h3><p>리뷰에서 옛 상태가 활동 이력에 표시되지 않는 문제를 발견했습니다. 이력 화면에서만 이전 값을 읽도록 처리하고 회귀 테스트를 추가했습니다. 서비스 중단 없이 전환했습니다.</p><p><a href="/projects/hajacheck/" target="_blank" rel="noopener">HajaCheck 상세 ↗</a> · <a href="https://github.com/Polalise/HajaCheck_report" target="_blank" rel="noopener">프로젝트 보고서 ↗</a> · <a href="https://github.com/luma-team-ai/HajaCheck" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://www.youtube.com/watch?v=IagMc_vZxpA" target="_blank" rel="noopener">영상 ↗</a></p></details></div></section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import Edition from "../../../../components/Edition.astro";
+---
+<BaseLayout title="AVAS | 유병현" description="차량과 화물 정보가 늦게 뜨는 이유">
+ <section class="page-shell edition-intro">
+  <h1>AVAS</h1>
+  <p>차량과 화물 정보가 늦게 뜨는 이유</p>
+  <nav aria-label="포트폴리오 탐색"><a href="/cases/">Cases</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav>
+  <a class="case-next" href="/cases/query/avas/deep/">다음 단계 보기 →</a><Edition route="query/avas" title="AVAS" />
+ <div class="static-notes"><h2>Query · AVAS</h2><p>선적 현황 화면에 차량과 화물 정보가 늦게 표시됐습니다. 조회를 시작한 뒤 결과가 돌아올 때까지의 시간을 비교했습니다.</p><h3>문제 · 선적 현황 조회</h3><p>자동차 선적 현황 화면에 차량과 화물 정보가 늦게 표시됐습니다. 화면에서 조회를 시작한 뒤 결과가 돌아올 때까지의 시간을 비교했습니다.</p><h3>직접 구현 · 조인과 인덱스</h3><p>차량과 화물 정보를 가져오는 서브쿼리 중심의 SQL을 여러 테이블을 조인하는 방식으로 바꾸고 인덱스를 적용했습니다.</p><h3>검증 · 당시 단일 조회 기준</h3><p>쿼리 실행부터 반환까지 약 2.0초에서 약 1.6초로 줄었습니다. 합성 시연은 자바스크립트로 두 방식의 연결 결과를 대조합니다. 실제 DB 실행 시간이나 실행 계획은 재현하지 않습니다.</p><a href="/cases/query/">분야</a> <a href="/cases/query/avas/deep/">심층</a></div></section>
+</BaseLayout>
