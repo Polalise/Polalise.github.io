@@ -1,0 +1,2 @@
+export {BufferGeometry,CanvasTexture,CatmullRomCurve3,Color,CylinderGeometry,DirectionalLight,ExtrudeGeometry,Group,HemisphereLight,Line,LineBasicMaterial,LineLoop,Mesh,MeshBasicMaterial,MeshStandardMaterial,OrthographicCamera,Path,PlaneGeometry,SRGBColorSpace,Scene,ShaderMaterial,Shape,ShapeGeometry,SphereGeometry,TorusGeometry,TubeGeometry,Vector2,Vector3,WebGLRenderer} from 'three'
+export {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'

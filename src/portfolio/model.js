@@ -1,5 +1,4 @@
-import * as T from 'three'
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+let T,RoundedBoxGeometry
 const canvas=$('#canvas'),visual=$('#visual'),back=$('#fallback')
 let renderer,scene,cam,groups=[],pivot,currentGroup,targetX=0,targetY=0,rx=0,ry=0,drag,last=0,clock=0,raf=0,dirty=true,transition=1,departing=null,w=0,h=0,mode='start',life=true
 const {sin,cos,PI,abs,sqrt}=Math,TAU=2*PI,vec=(...args)=>new T.Vector3(...args)

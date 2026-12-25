@@ -419,9 +419,9 @@ test.describe("responsive themes and accessibility", () => {
     await expect(page).toHaveURL(/\/cases\/backend\/$/);
     await page.locator("#overview").click();
     await expect(page).toHaveURL(new URL("/", page.url()).href);
-    const heroImage = page.locator(".static-cover img");
+    const heroImage = page.locator("portfolio-view > img[slot=cover]");
     await expect(heroImage).toHaveCount(1);
-    await expect(heroImage).toHaveAttribute("src", /^data:image\/webp/);
+    await expect(heroImage).toHaveAttribute("src", "/media/portfolio/scene-0.webp");
     await expect(heroImage).toHaveAttribute("alt", /키캡/);
     await heroImage.evaluate(async (node) => {
       const image = node as HTMLImageElement;

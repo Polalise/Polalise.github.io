@@ -78,7 +78,7 @@ function disposeGroup(g){if(!g)return;g.traverse(o=>{o.geometry?.dispose();o.mat
 function clear(){for(let g of groups)disposeGroup(g);groups=[];renderer?.dispose();renderer=null}
 function fallback(){
  mode='fallback';canvas.tabIndex=-1;canvas.setAttribute('aria-hidden','true');clear();back.hidden=false;canvas.style.opacity='0'
- changeVisual=(n,init)=>{$('#hint').textContent='← → 분야 전환';if(!POSTERS[n])return;const im=new Image();im.alt=data[n][5];im.src=POSTERS[n];back.replaceChildren(im);resetVisual();if(!init&&!reduce.matches)im.animate([{scale:'.89',opacity:.2},{scale:1,opacity:1}],{duration:420})}
+ changeVisual=(n,init)=>{$('#hint').textContent='← → 분야 전환';if(!POSTERS[n])return;const im=new Image();im.alt=n===0?'중괄호와 Enter 키를 형상화한 입체 키캡':data[n][5];im.src=POSTERS[n];back.replaceChildren(im);resetVisual();if(!init&&!reduce.matches)im.animate([{scale:'.89',opacity:.2},{scale:1,opacity:1}],{duration:420})}
  changeVisual(current,true);dirty=true
 }
 respondVisual=level=>{
@@ -124,15 +124,29 @@ function frame(now){
  renderer.render(scene,cam)
  }else if(back.firstChild){back.firstChild.style.transform=current===5?'none':'rotateX('+Math.sin(rx)*24+'deg) rotateY('+Math.sin(ry)*30+'deg) rotate('+(Math.sin(ry*.66)*9+sin(clock*.65)*4)+'deg) translateY('+sin(clock)*1+'%)'}
 }
-function start(){
+async function start(){
  try{
+ const poster=host.querySelector(".static-cover img") || new Image()
+ poster.src=POSTERS[current];if(!poster.alt)poster.alt=data[current][5]
+ if(poster.parentNode){
+   const slot=document.createElement('slot')
+   slot.name='cover';poster.slot='cover';host.append(poster);back.replaceChildren(slot)
+ }else back.replaceChildren(poster)
+ back.hidden=false;canvas.style.opacity='0'
+ root.dataset.render='loading'
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:true})
  if(!gl)throw new Error('WebGL 2 unavailable')
+ T=await import('./graphics.js')
+ if(!life)return
+ RoundedBoxGeometry=T.RoundedBoxGeometry
  renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});renderer.setClearColor(0,0)
  scene=new T.Scene();cam=new T.OrthographicCamera(-4,4,4,-4,.1,100);cam.position.z=13
  pivot=put(scene,new T.Group());scene.add(new T.HemisphereLight(0xffffff,0xa5bce6,1.7))
  put(scene,new T.DirectionalLight(0xffffff,2.2),-3,6,4);put(scene,new T.DirectionalLight(0xc6e6ff,1.9),3,2,-4)
  mode='webgl';changeVisual=switchScene;switchScene(current,true);size();renderer.render(scene,cam)
+ back.hidden=true;canvas.style.opacity='1'
+ if(detail)respondVisual(signalLevel)
  }catch(e){console.warn('포스터 모드',e.message);fallback()}
  root.dataset.render=mode;raf=requestAnimationFrame(frame)
 }
