@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MetricRail from "../components/MetricRail.astro";
+import Edition from "../components/Edition.astro";
+import posters from "../portfolio/posters.json";
 import Button from "../components/Button.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import ProjectCard from "../components/ProjectCard.astro";
@@ -20,16 +21,6 @@ const selectedProjects = [mlEconomics, machineLearningOil].filter(
 const otherProjects = projects.filter(
   (project) => !["hajacheck", "ml-economics-answers", "machine-learning-oil"].includes(project.id)
 );
-
-// 헤드라인이 말하는 화면 -> 백엔드 -> DB -> AI 순서를 그대로 따른다.
-// 전부 프로젝트 콘텐츠의 technologies 에 실제로 있는 값만 쓴다. 추정값을 넣지 않는다.
-const heroSkills = ["React", "Spring Boot", "PostgreSQL", "FastAPI", "LLM · RAG"];
-
-const impactMetrics = [
-  { value: "1년 4개월", label: "웹 개발 실무", scope: "personal" as const, evidence: "공개 이력서 경력 기간" },
-  { value: "30분 이상", label: "인증 업무 건당 단축", scope: "personal" as const, evidence: "기존 수작업 대비 업무 기록" },
-  { value: "약 20%", label: "AVAS 조회 응답 개선", scope: "personal" as const, evidence: "약 2.0초에서 1.6초로 측정" }
-];
 
 // 탐색기 항목은 실제 프로젝트 콘텐츠에서만 만든다. 미리보기 이미지는 상세 갤러리와 같은
 // 생성물을 재사용하므로 새 에셋을 만들지 않는다. 근거: 루트 디자인 설계 노트 11.8 절
@@ -100,7 +91,7 @@ explorerEntries.push({
   }))
 });
 
-const heroEntry = explorerEntries[0];
+
 const defaultExplorerIndex = explorerEntries.findIndex(({ id }) => id === "ml-economics-answers");
 
 const decisionSteps = [
@@ -147,43 +138,25 @@ const principles = [
 ];
 ---
 
-<BaseLayout>
-  <section class="d2-hero" aria-labelledby="hero-title">
-    <div class="page-shell d2-hero__inner">
-      <div class="d2-hero__copy">
-        <Eyebrow>AI connected full stack developer</Eyebrow>
-        <h1 id="hero-title"><span class="d2-line">화면부터 DB·AI까지</span> <span class="d2-line">직접 설계합니다<span class="d2-dot">.</span></span></h1>
-        <p class="d2-hero__lead">
-          프론트엔드와 API, 데이터베이스 스키마와 AI 연동까지 같은 기준으로 설계하고 검증합니다.
-        </p>
-        <ul class="d2-tags" aria-label="주로 사용하는 기술">
-          {heroSkills.map((skill) => <li>{skill}</li>)}
-        </ul>
-        <div class="button-row d2-hero__actions">
-          <Button href="#work">프로젝트 보기</Button>
-          <Button variant="ghost" href="/resume/">이력서</Button>
+<BaseLayout title="유병현 | Software Engineer 포트폴리오" description="AI 에이전트와 RPA로 반복 업무를 자동화합니다. Frontend, Backend, Query까지 다섯 분야의 사례와 직접 조작하는 시연을 살펴보세요.">
+  <section class="portfolio-start" aria-labelledby="hero-title">
+    <h1 class="sr-only" id="hero-title">유병현 · Software Engineer</h1>
+    <Edition route="overview" title="유병현">
+      <div class="static-cover">
+        <div>
+          <strong>Software<br/>Engineer.</strong>
+          <p>AI 에이전트로 반복 업무를 자동화합니다.<br/>어떤 일을 맡기고, 어디서 사람이 판단할지 정합니다.</p>
+          <nav aria-label="분야별 사례">
+            <a href="/cases/agent/">Agent</a>
+            <a href="/cases/rpa/">RPA</a>
+            <a href="/cases/frontend/">Frontend</a>
+            <a href="/cases/backend/">Backend</a>
+            <a href="/cases/query/">Query</a>
+          </nav>
         </div>
+        <img src={posters[0]} width="666" height="666" alt="중괄호와 Enter 키를 형상화한 입체 키캡" />
       </div>
-
-      {heroEntry?.media && (
-        <figure class="d2-preview d2-hero__preview">
-          <img
-            src={heroEntry.media.src}
-            srcset={heroEntry.media.srcset}
-            sizes="(max-width: 64rem) calc(100vw - 2.3rem), 56vw"
-            width={heroEntry.media.width}
-            height={heroEntry.media.height}
-            alt={heroEntry.mediaAlt}
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <figcaption><span>Featured</span>{heroEntry.title} · {heroEntry.mediaCaption}</figcaption>
-        </figure>
-      )}
-
-      <MetricRail metrics={impactMetrics} />
-    </div>
+    </Edition>
   </section>
 
   <section class="section d2-section d2-section--subtle" id="work" aria-labelledby="work-title">
@@ -443,3 +416,15 @@ const principles = [
     });
   }
 </script>
+
+<style>
+  .portfolio-start { background:#f8f9fa; color:#13161c; }
+  .portfolio-start :global(portfolio-view) { margin:0; min-height:calc(100svh - 4.5rem); color-scheme:light; }
+  .static-cover { display:grid; grid-template-columns:1fr 1fr; align-items:center; min-height:inherit; width:89%; margin:auto; }
+  .static-cover strong { display:block; font-size:clamp(3rem,8vw,9rem); line-height:.94; letter-spacing:-.07em; }
+  .static-cover p { margin-block:2rem; line-height:1.7; word-break:keep-all; }
+  .static-cover img { width:100%; height:auto; }
+  .static-cover nav { display:flex; gap:1rem; flex-wrap:wrap; }
+  .static-cover a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; font-weight:700; color:#204df6; }
+  @media(max-width:760px){.static-cover{grid-template-columns:1fr;padding-block:2rem}}
+</style>

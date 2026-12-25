@@ -114,7 +114,7 @@ describe("public project contract", () => {
     expect(resume).not.toContain("resume-sidebar");
     expect(header).toContain("aria-current");
     expect(header).toContain('class="wordmark"');
-    expect(header).not.toMatch(/<a\s+class="wordmark"/);
+    expect(header).toContain('href={isHome ? undefined : "/"}');
     expect(header).toContain('<a href="/" aria-current={isHome ? "page" : undefined}>소개</a>');
     expect(header).toContain('<a href="/projects/" aria-current={isProjects ? "page" : undefined}>프로젝트</a>');
     expect(header).toContain('<a href="/resume/" aria-current={isResume ? "page" : undefined}>이력서</a>');

@@ -425,3 +425,14 @@ code b,.counts b{color:var(--accent)}
  .surface #inner a{display:inline-flex;align-items:center}
 }
 @media(max-width:390px){.surface nav{gap:.25em}.surface #home{gap:0}}
+
+:host([data-route="overview"]) .page{min-height:calc(100svh - 4.5rem)}
+
+:host([data-route="overview"]) #landing #allwork{min-height:44px}
+@media(min-width:761px){
+ :host([data-route="overview"]) .innerMain{min-height:clamp(390px,56svh,685px)}
+ :host([data-route="overview"]) .copy{padding-block:2svh}
+ :host([data-route="overview"]) header{height:clamp(68px,8svh,94px)}
+ :host([data-route="overview"]) .heroTitle{font-size:clamp(68px,min(8.1vw,12svh),148px)}
+ :host([data-route="overview"]) #tabs a{padding-block:1.2svh;gap:1svh}
+}

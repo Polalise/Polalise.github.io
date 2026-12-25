@@ -172,7 +172,7 @@ pages.resume={title:'유병현',lead:bio,mount(box){
 
 function pathFor(hash){
  const slug=hash.slice(1)
- if(slug==='overview')return '/cases/'
+ if(slug==='overview')return '/'
  return (['work','about','resume'].includes(slug)?'/':'/cases/')+slug+'/'
 }
 function go(path){

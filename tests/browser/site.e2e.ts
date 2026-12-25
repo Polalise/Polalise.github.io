@@ -69,7 +69,8 @@ async function expectVisibleKeyboardFocus(page: Page) {
   for (let index = 0; index < 10; index += 1) {
     await page.keyboard.press("Tab");
     const focus = await page.evaluate(() => {
-      const element = document.activeElement as HTMLElement | null;
+      const host = document.activeElement;
+      const element = (host?.shadowRoot?.activeElement ?? host) as HTMLElement | null;
       if (!element || element === document.body) return undefined;
       const style = getComputedStyle(element);
       return {
@@ -160,7 +161,8 @@ test.describe("global navigation information architecture", () => {
       const header = page.locator(".site-header");
       const wordmark = header.locator(".wordmark");
       await expect(wordmark).toHaveText(/Polalise/);
-      await expect(wordmark).not.toHaveAttribute("href");
+      if (route === "/") await expect(wordmark).not.toHaveAttribute("href");
+      else await expect(wordmark).toHaveAttribute("href", "/");
       await expect(wordmark).not.toHaveAttribute("role", "link");
       await expect(wordmark).not.toHaveAttribute("tabindex");
 
@@ -273,9 +275,7 @@ test.describe("responsive themes and accessibility", () => {
     await expect(page.locator(".theme-toggle")).toHaveAttribute("aria-pressed", "true");
   });
 
-  // Design 02 로 정보 구조를 바꾸면서 이전 계약(섹션 4개, 히어로 이미지 0개, 높이 6,500px)을
-  // 의도적으로 교체했다. 링크 상한 12개는 새 구조에서도 그대로 지켜져 유지한다.
-  // 높이 상한은 2026-08-14 실측 7,441px 기준으로 약 5% 여유를 둔 회귀 기준이다.
+  // 첫 화면의 분야 탐색 링크와 본문의 프로젝트 링크를 분리해 검사한다.
   test("home keeps the Design 02 narrative, link budget, and bounded mobile length", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
@@ -289,7 +289,7 @@ test.describe("responsive themes and accessibility", () => {
     for (const id of ["work", "featured", "about", "contact"]) {
       await expect(page.locator(`main section#${id}`)).toHaveCount(1);
     }
-    expect(await page.locator("main a").count()).toBeLessThanOrEqual(12);
+    expect(await page.locator("main > section:not(.portfolio-start) a").count()).toBeLessThanOrEqual(12);
     for (const slug of ["hajacheck", "ml-economics-answers", "machine-learning-oil"]) {
       await expect(page.locator(`main a[href="/projects/${slug}/"]`)).toHaveCount(2);
     }
@@ -405,13 +405,24 @@ test.describe("responsive themes and accessibility", () => {
 
   // Design 02 히어로는 실제 제품 화면 하나를 크게 보여준다. 생성 다이어그램이나 목업이 아니라
   // 원본 저장소의 실행 화면이어야 하므로 경로와 대체텍스트까지 검사한다.
-  test("home hero shows one real HajaCheck product screen with a described alt", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-    const heroImage = page.locator(".d2-hero__preview img");
+  test("root renders the interactive portfolio and links back without redirects", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("portfolio-view")).toHaveAttribute("data-ready", "yes");
+    expect(new URL(page.url()).pathname).toBe("/");
+    await expect(page.locator("#heading")).toBeInViewport();
+    await expect(page.locator("#tabs a")).toHaveCount(5);
+    await expect(page.locator(".static-cover nav a")).toHaveCount(5);
+    await expect(page.locator("#tabs a").last()).toBeInViewport();
+    await expect(page.locator("#home")).toHaveAttribute("href", "/");
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://polalise.github.io/");
+    await page.locator('[data-tab="3"]').click();
+    await expect(page).toHaveURL(/\/cases\/backend\/$/);
+    await page.locator("#overview").click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    const heroImage = page.locator(".static-cover img");
     await expect(heroImage).toHaveCount(1);
-    await expect(heroImage).toHaveAttribute("src", /\/media\/projects\/hajacheck\/visuals\/app-dashboard\.webp$/);
-    await expect(heroImage).toHaveAttribute("loading", "eager");
-    expect((await heroImage.getAttribute("alt"))?.trim().length ?? 0).toBeGreaterThan(20);
+    await expect(heroImage).toHaveAttribute("src", /^data:image\/webp/);
+    await expect(heroImage).toHaveAttribute("alt", /키캡/);
     await heroImage.evaluate(async (node) => {
       const image = node as HTMLImageElement;
       if (!image.complete) await new Promise((resolve) => image.addEventListener("load", resolve, { once: true }));

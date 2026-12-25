@@ -3,7 +3,7 @@ interface Props { route:string; title:string }
 const { route,title }=Astro.props
 ---
 <portfolio-view data-route={route} role="region" aria-label={title+" 인터랙티브 포트폴리오"}>
- <p>정적 보기 · 아래에서 사례 설명과 관련 링크를 확인할 수 있습니다.</p>
+ <slot><p>정적 보기 · 아래에서 사례 설명과 관련 링크를 확인할 수 있습니다.</p></slot>
 </portfolio-view>
 <script>
  import "../interactive.mjs"

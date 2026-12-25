@@ -8,7 +8,7 @@ function anchor(button,href){
 }
 for(const tab of shadow.querySelectorAll('[data-tab]'))anchor(tab,pathFor(route(+tab.dataset.tab,detail)))
 anchor($('#home'),'/')
-anchor($('#overview'),'/cases/')
+anchor($('#overview'),'/')
 anchor($('#see'),pathFor(route(current||5,true)))
 anchor($('#return'),pathFor(route(current,false)))
 anchor($('#contact'),'https://github.com/Polalise')
